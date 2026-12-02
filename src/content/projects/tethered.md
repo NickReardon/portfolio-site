@@ -1,6 +1,6 @@
 ---
 title: "Tethered"
-description: "Unreal Engine 5 action rogue-lite prototype focused on modular combat, encounter, travel, and persistence systems."
+description: "How Tethered preserves a player’s build between rooms and lets designers author encounters through data in Unreal Engine 5."
 date: 2026-01-25
 category: "Games"
 status: "Unreleased"
@@ -22,13 +22,18 @@ combat, built on Unreal Engine 5 and the Lyra framework. I lead the system
 design and gameplay architecture, with a focus on modular combat, encounter
 flow, room-to-room travel, and persistent run state.
 
-It is a functional prototype built to demonstrate how core gameplay systems sit
-on a modular, data-driven architecture that can expand into a full game. The
-thesis behind the project: a small team can use Lyra-aligned structure to keep
-systems decoupled and add content by authoring data rather than writing new
-systems code. Developed in collaboration with a student team at CSU Fullerton,
-the project serves as a technical demonstration of Lyra-aligned systems in a
-high-iteration environment.
+Two problems shaped the architecture:
+
+- **Keep a player's build intact between rooms.** A level transition tears down
+  the old GameState. I built a travel subsystem that captures player and world
+  state before travel and reconstructs it after the destination's Lyra
+  experience loads. Abilities, equipment, and run upgrades carry into the next
+  room.
+- **Let designers change encounters without editing the spawner.** Designers
+  choose wave definitions and advance conditions in data. The same encounter
+  ability can run different setups without a new code path for each room.
+
+I started Tethered with a team at Cal State Fullerton and continue to develop it.
 
 <!-- MEDIA[video]: combat + encounter vertical-slice reel (hub -> arena -> wave clear -> upgrade). This is the high-leverage one to record before the next studio touchpoint. -->
 
@@ -150,9 +155,9 @@ and break thresholds, integrated with VFX for readable destruction feedback.
 
 ### Engine migration (5.6 to 5.8)
 
-I carried the GAS-based Lyra project up two major engine versions, 5.6 to 5.7 to
+I migrated the GAS-based Lyra project from Unreal Engine 5.6 to 5.7, then to
 5.8, resolving API deprecations, build and registration breakage, and Lyra
-base-class changes at each hop. The project builds and opens cleanly on 5.8.
+base-class changes at each step. The project builds and opens cleanly on 5.8.
 
 ### Server-authoritative design
 
