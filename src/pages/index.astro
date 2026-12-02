@@ -33,12 +33,14 @@ const recentPosts = (await getCollection("blog"))
     lede={`${site.role} focused on ${site.focus}.`}
   >
     <p class="body-copy hero-body">
-      I build modular gameplay systems in Unreal Engine, with a focus on where
-      state lives, how systems communicate, and how designers author content
-      without needing new systems code.
+      I lead gameplay systems development on Tethered, an Unreal Engine 5 action
+      roguelite. I build systems that let designers change combat and encounters
+      through data and keep a player's build intact between rooms.
     </p>
     <div class="button-row hero-actions">
-      <a class="button-primary" href="/projects/">View Projects</a>
+      <a class="button-primary" href="/projects/tethered/"
+        >Tethered Case Study</a
+      >
       <a class="button-secondary" href={site.resumeUrl}>
         <FileText size={16} aria-hidden="true" />
         Resume
